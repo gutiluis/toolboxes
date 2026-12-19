@@ -14,6 +14,39 @@ export const JS_KEYWORD_DOCUMENTATION = {
         syntax: "async function name() {}",
     },
 
+    return: {
+        description:
+            "Exits the current function and optionally specifies the value returned to the caller. If ommited, the function returns undefined.",
+        syntax: [
+            "return;",
+            "return expression;",
+            "function getValue() { return 42; }",
+            "function greet() { return 'Hello'; }",
+        ],
+    },
+
+    function: {
+        description:
+            "Declares a function that can be called to execute a reusable block of code. Functions can accept parameters and optionally return a value.",
+        syntax: [
+            "function name() {}",
+            "function name(parameter) {}",
+            "function name(parameter) { return expression; }",
+            "const name = function() {};",
+            "const name = (paramenter) => expression;",
+        ],
+        returns:
+            "Depends on the function implementation. Returns undefined if no return value is specified.",
+        notes: [
+            "Parameters act as local variables that receive values when the function is called.",
+            "The return statement ends function execution and optionally returns a value.",
+            "Functions can be called multiple times.",
+            "Function declarations are hoisted.",
+            "Function expressions are not hoisted in the same way as function declarations.",
+            "Functions are first-class objects: they can be assigned to variables and properties, passed as arguments, and returned from other functions.",
+        ],
+    },
+
     export: {
         description:
             "Exports declarations from a module, making them available for import in other modules.",
@@ -37,7 +70,41 @@ export const JS_KEYWORD_DOCUMENTATION = {
     },
 };
 
+export const ARRAY_METHOD = {
+    some: {
+        syntax: "array.some(callbackFn)",
+        description:
+            "Tests whether at least one element in the array passes the provided testing function.",
+        returns:
+            "true if at least one element passes the test; otherwise false.",
+        mutates: false,
+        example: [
+            `const numbers = [1, 3, 5, 8, 9];
+
+    const hasEvenNumber = numbers.some(
+        (number) => number % 2 === 0
+    );
+
+    console.log(hasEvenNumber); // true`,
+        ],
+    },
+};
 export const DOM_API_DOCUMENTATION = {
+    selectedOptions: {
+        category: "HTMLSelectElement",
+        description:
+            "Returns a live HTMLCollection containing all option elements currently selected in a <select> element.",
+        syntax: ["selectElement.selectedOptions"],
+        returns: "HTMLCollection",
+        notes: [
+            "Contains only the selected <option> elements.",
+            "Works with both single-selection and multiple-selection <select> elements.",
+            "The collection is live and automatically updates when the selection changes.",
+            "Use .length to count the selected options.",
+            "Use Array.from() to convert the collection into an array.",
+            "Access individual selected options using an index.",
+        ],
+    },
     textContent: {
         category: "DOM API",
         description:
@@ -255,12 +322,43 @@ export const DOM_API_DOCUMENTATION = {
         ],
         seeAlso: ["stopPropagation", "preventDefault"],
     },
+
+    document: {
+        category: "Document",
+        description:
+            "Represents the HTML document loaded in the browser. Provides methods and properties to access, modify, and manage the document structure and content.",
+        syntax: [
+            "document",
+            "document.getElementById(id)",
+            "document.querySelector(selector)",
+            "document.createElement(tagName)",
+            "document.body",
+            "document.title",
+            "document.documentElement",
+        ],
+        returns: "Document object",
+        notes: [
+            "Available as a global object in browser environments.",
+            "Provides access to the DOM tree.",
+            "Can be used to create, modify, and remove HTML elements.",
+            "The document object is an instance of the Document interface.",
+        ],
+        seeAlso: [
+            "window",
+            "Document",
+            "Element",
+            "Node",
+            "querySelector",
+            "getElementById",
+        ],
+    },
 };
 
 export function getDocumentation(word) {
     if (!word) return null;
     return (
         JS_KEYWORD_DOCUMENTATION[word] ??
+        ARRAY_METHOD[word] ??
         DOM_API_DOCUMENTATION[word] ??
         DOM_API_DOCUMENTATION[word === "event" ? "Event" : word] ??
         null
